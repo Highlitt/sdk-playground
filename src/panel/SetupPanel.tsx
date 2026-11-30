@@ -54,6 +54,7 @@ function TokenField({
 export function SetupPanel({
   state,
   origin,
+  narrow,
   onPatch,
   onToken,
   onPosition,
@@ -66,6 +67,7 @@ export function SetupPanel({
 }: {
   state: PlaygroundState
   origin: string
+  narrow: boolean
   onPatch: (partial: Partial<PlaygroundState>) => void
   onToken: (index: number, token: string) => void
   onPosition: (index: number, position: Position) => void
@@ -86,6 +88,27 @@ export function SetupPanel({
 
   return (
     <>
+      {narrow ? (
+        <section className="group">
+          <h2>Preview</h2>
+          <label className="switch">
+            <span>Right to left</span>
+            <input
+              type="checkbox"
+              checked={state.rtl}
+              onChange={(event) => onPatch({ rtl: event.target.checked })}
+            />
+          </label>
+          <label className="switch">
+            <span>Slot outlines</span>
+            <input
+              type="checkbox"
+              checked={state.outlines}
+              onChange={(event) => onPatch({ outlines: event.target.checked })}
+            />
+          </label>
+        </section>
+      ) : null}
       <section className="group">
         <h2>Connection</h2>
         <label>

@@ -25,6 +25,7 @@
 body {
   margin: 0;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg);
   color: var(--foreground);
@@ -44,6 +45,7 @@ textarea {
   grid-template-rows: var(--topbar) minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr) var(--panel-w);
   height: 100vh;
+  height: 100dvh;
 }
 
 .app.panel-closed {
@@ -155,6 +157,14 @@ textarea {
 
 .toggle[aria-pressed='true'] .dot {
   background: var(--primary);
+}
+
+.topbar-wide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-width: 0;
 }
 
 .spacer {
@@ -692,27 +702,76 @@ code {
   }
 }
 
+/* Phone: the sample site fills the screen. Device, RTL and outlines stay on
+   wide layouts. Configure opens over the preview and starts closed. */
 @media (max-width: 760px) {
   .app {
     grid-template-columns: minmax(0, 1fr) 0;
+    grid-template-rows: calc(var(--topbar) + env(safe-area-inset-top, 0px)) minmax(0, 1fr);
+  }
+
+  .topbar {
+    gap: 8px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-inline: 10px;
+  }
+
+  .hide-narrow,
+  .topbar-wide {
+    display: none;
+  }
+
+  .topbar .seg {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .topbar .seg button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 6px;
   }
 
   .panel {
     position: fixed;
-    top: var(--topbar);
-    bottom: 0;
+    top: calc(var(--topbar) + env(safe-area-inset-top, 0px));
     right: 0;
-    width: min(var(--panel-w), 100vw);
+    bottom: 0;
+    left: 0;
+    width: auto;
     z-index: 10;
   }
 
-  .canvas {
-    padding: 0;
+  .panel-closed .panel {
+    display: none;
   }
 
-  .viewport {
-    border-radius: 0;
+  .canvas {
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+  }
+
+  .viewport,
+  .viewport[data-device='mobile'] {
+    max-width: none;
     border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .browserbar {
+    display: none;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer .btn {
+    width: 100%;
+  }
+
+  .site {
+    min-height: 100%;
   }
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { configOpen, previewDevice } from './model/layout'
 import { SCENE_URL, connectionKey, connectionOf } from './model/state'
 import type { PlaygroundState } from './model/state'
 import { SessionProvider, useSession } from './highlit/session'
@@ -6,6 +7,7 @@ import { Site } from './scene/Site'
 import { EventsPanel } from './panel/EventsPanel'
 import { SetupPanel } from './panel/SetupPanel'
 import { TopBar } from './panel/TopBar'
+import { useNarrowViewport } from './state/use-narrow'
 import { usePlayground } from './state/use-playground'
 
 export function App() {
@@ -57,12 +59,29 @@ function Shell({
   const dirty =
     session.appliedKey !== null && session.appliedKey !== connectionKey(connectionOf(state))
   const [eventsOpen, setEventsOpen] = useState(false)
+  const narrow = useNarrowViewport()
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const panelOpen = configOpen(narrow, state.panel, sheetOpen)
+  const togglePanel = () => {
+    if (narrow) {
+      setSheetOpen((open) => !open)
+      return
+    }
+    onPatch({ panel: !state.panel })
+  }
 
   return (
-    <div className={state.panel ? 'app' : 'app panel-closed'}>
-      <TopBar state={state} status={session.status} onPatch={onPatch} />
+    <div className={panelOpen ? 'app' : 'app panel-closed'}>
+      <TopBar
+        state={state}
+        status={session.status}
+        narrow={narrow}
+        panelOpen={panelOpen}
+        onPatch={onPatch}
+        onTogglePanel={togglePanel}
+      />
       <main className="canvas" ref={canvasRef}>
-        <div className="viewport" data-device={state.device}>
+        <div className="viewport" data-device={previewDevice(narrow, state.device)}>
           <div className="browserbar" aria-hidden="true">
             <span />
             <span />
@@ -100,6 +119,7 @@ function Shell({
           <SetupPanel
             state={state}
             origin={window.location.origin}
+            narrow={narrow}
             onPatch={patch}
             onToken={(index, token) => playground.updateRow(index, { token })}
             onPosition={(index, position) => playground.updateRow(index, { position })}
