@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm add @admin-highlit/web-sdk@latest
+      - run: pnpm add @admin-highlit/web-sdk@next
       - run: pnpm build
         env:
           GITHUB_PAGES: 'true'

@@ -28,7 +28,7 @@ pnpm dev:remote
 Uses the `@admin-highlit/web-sdk` version installed in this app. Refresh it with:
 
 ```sh
-pnpm add @admin-highlit/web-sdk@latest
+pnpm add @admin-highlit/web-sdk@next
 ```
 
 `pnpm build` always bundles that installed package, not the local source.

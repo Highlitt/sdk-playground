@@ -1,5 +1,5 @@
 {
   "framework": "vite",
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm add @admin-highlit/web-sdk@latest && pnpm build"
+  "buildCommand": "pnpm add @admin-highlit/web-sdk@next && pnpm build"
 }
