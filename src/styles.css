@@ -1079,6 +1079,12 @@ code {
   font-size: 20px;
 }
 
+/* Room for the slot's outline tag, which sits above its top edge. */
+.s-block > .slot,
+.s-section + .slot {
+  margin-top: 10px;
+}
+
 /* Social feed */
 .s-app {
   max-width: 470px;
@@ -1253,6 +1259,41 @@ code {
 
   .s-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Product page on phones: shorter image so the title, price and button
+     show sooner, and recommendations as a swipeable row with no orphan card. */
+  .s-pdp {
+    gap: 18px;
+  }
+
+  .s-pdp .s-art {
+    aspect-ratio: 1 / 1;
+  }
+
+  .s-crumbs {
+    padding-block: 12px 10px;
+  }
+
+  .s-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 46%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(14px, 4cqi, 36px);
+    scrollbar-width: none;
+    margin-inline: calc(-1 * clamp(14px, 4cqi, 36px));
+    padding-inline: clamp(14px, 4cqi, 36px);
+  }
+
+  .s-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .s-rail > .s-card {
+    scroll-snap-align: start;
   }
 
   .s-perks .s-wrap {

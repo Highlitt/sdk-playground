@@ -10,9 +10,9 @@ interface SceneProps {
   outlines: boolean
 }
 
-function ProductGrid({ products }: { products: readonly Product[] }) {
+function ProductGrid({ products, rail }: { products: readonly Product[]; rail?: boolean }) {
   return (
-    <div className="s-grid">
+    <div className={rail ? 's-grid s-rail' : 's-grid'}>
       {products.map((product) => (
         <div className="s-card" key={product.name}>
           <div className="s-art" dangerouslySetInnerHTML={{ __html: product.art }} />
@@ -177,7 +177,7 @@ function ProductScene({ scene, rows, outlines }: SceneProps) {
           <div className="s-section-head">
             <h2>You may also like</h2>
           </div>
-          <ProductGrid products={PRODUCTS.slice(1)} />
+          <ProductGrid products={PRODUCTS.slice(1)} rail />
         </section>
         <Slot position="inline" pad {...slot} />
       </div>
