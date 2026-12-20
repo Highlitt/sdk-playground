@@ -1253,9 +1253,11 @@ code {
     margin-inline-start: 0;
   }
 
+  /* minmax(0, …): a long story row must scroll inside its slot, not widen
+     the column past the screen. */
   .s-hero .s-wrap,
   .s-pdp {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Home on phones: a tighter hero and "New in" as a swipeable row, so the
