@@ -1081,7 +1081,8 @@ code {
 
 /* Room for the slot's outline tag, which sits above its top edge. */
 .s-block > .slot,
-.s-section + .slot {
+.s-section + .slot,
+.s-section + section > .slot:first-child {
   margin-top: 10px;
 }
 
@@ -1257,6 +1258,16 @@ code {
     grid-template-columns: 1fr;
   }
 
+  /* Home on phones: a tighter hero and "New in" as a swipeable row, so the
+     page isn't two identical 2x2 grids back to back. */
+  .s-hero {
+    padding-block: 20px 28px;
+  }
+
+  .s-hero-copy {
+    gap: 14px;
+  }
+
   .s-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1299,6 +1310,7 @@ code {
   .s-perks .s-wrap {
     flex-direction: column;
     gap: 6px;
+    padding-block: 12px;
   }
 
   .s-footer .s-wrap {

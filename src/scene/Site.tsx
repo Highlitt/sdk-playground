@@ -124,7 +124,7 @@ function HomeScene({ scene, rows, outlines }: SceneProps) {
         <div className="s-section-head">
           <h2>New in</h2>
         </div>
-        <ProductGrid products={[...PRODUCTS].reverse()} />
+        <ProductGrid products={[...PRODUCTS].reverse()} rail />
       </section>
       <Footer />
     </>
