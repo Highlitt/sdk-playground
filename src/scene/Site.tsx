@@ -186,20 +186,45 @@ function ProductScene({ scene, rows, outlines }: SceneProps) {
   )
 }
 
-function Post({ who, art, caption }: { who: string; art: string; caption: string }) {
+function Post({
+  who,
+  place,
+  art,
+  caption,
+  likes,
+  when,
+}: {
+  who: string
+  place: string
+  art: string
+  caption: string
+  likes: string
+  when: string
+}) {
   return (
     <article className="s-post">
       <div className="s-post-head">
         <span className="s-avatar" />
-        {who}
+        <span className="s-post-who">
+          <strong>{who}</strong>
+          <span>{place}</span>
+        </span>
+        <span className="s-post-more">
+          <Icons names={['more']} />
+        </span>
       </div>
       <div className="s-art" dangerouslySetInnerHTML={{ __html: art }} />
       <div className="s-actions">
         <Icons names={['heart', 'chat', 'send']} />
+        <span className="s-actions-end">
+          <Icons names={['bookmark']} />
+        </span>
       </div>
+      <p className="s-likes">{likes} likes</p>
       <p className="s-caption">
         <strong>{who}</strong> {caption}
       </p>
+      <p className="s-when">{when}</p>
     </article>
   )
 }
@@ -212,24 +237,37 @@ function FeedScene({ scene, rows, outlines }: SceneProps) {
     <div className="s-app">
       <div className="s-appbar">
         <strong>Feed</strong>
-        <span style={{ display: 'flex', gap: 14 }}>
+        <span className="s-appbar-icons">
           <Icons names={['heart', 'send']} />
         </span>
       </div>
       <Slot position="top" pad {...slot} />
       <Post
         who="liwan.studio"
+        place="Al Qudra, Dubai"
         art={dunes()}
         caption="Golden hour at the dunes, wearing the Sahel dress."
+        likes="1,284"
+        when="2 hours ago"
       />
       <Slot position="featured" pad {...slot} />
       <Post
         who="noor.styles"
+        place="Jumeirah"
         art={perfume?.art ?? ''}
         caption="The one scent I reach for every evening."
+        likes="642"
+        when="5 hours ago"
       />
       <Slot position="inline" pad {...slot} />
-      <Post who="omar.h" art={shirt?.art ?? ''} caption="Linen season is officially open." />
+      <Post
+        who="omar.h"
+        place="Abu Dhabi"
+        art={shirt?.art ?? ''}
+        caption="Linen season is officially open."
+        likes="318"
+        when="Yesterday"
+      />
       <nav className="s-tabbar">
         <Icons names={['home', 'search', 'plus', 'heart', 'user']} />
       </nav>
