@@ -7,7 +7,7 @@ import type { Plugin } from 'vite'
 const playgroundRoot = fileURLToPath(new URL('.', import.meta.url))
 const sdkRoot = fileURLToPath(new URL('../highlit_sdk', import.meta.url))
 const localEntry = fileURLToPath(
-  new URL('../highlit_sdk/packages/sdk/src/entry/index.ts', import.meta.url),
+  new URL('../highlit_sdk/packages/sdk/src/app/index.ts', import.meta.url),
 )
 
 const readVersion = (path: string): string => {
@@ -94,7 +94,6 @@ export default defineConfig(({ command }) => {
             '@admin-highlit/web-sdk': localEntry,
             react: sdkPackage('react'),
             'react-dom': sdkPackage('react-dom'),
-            axios: sdkPackage('axios'),
             valibot: sdkPackage('valibot'),
             'socket.io-client': sdkPackage('socket.io-client'),
             '@tanstack/react-query': sdkPackage('@tanstack/react-query'),

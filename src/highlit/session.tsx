@@ -192,7 +192,7 @@ export function SessionProvider({
         mode: connection.mode,
         ctaNavigation: connection.cta,
         liveUpdates: connection.live,
-        getViewerAssertion: async () => {
+        getIdentityToken: async () => {
           const value = assertionRef.current.trim()
           return value === '' ? null : value
         },
